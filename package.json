@@ -1,0 +1,82 @@
+{
+  "name": "dbml-airtable-linter",
+  "displayName": "DBML Airtable Linter",
+  "description": "Lint DBML files for Airtable schemas - validates linked record refs and field types",
+  "version": "0.3.0",
+  "license": "MIT",
+  "publisher": "joshbrake",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/joshbrake/vscode-dbml-airtable"
+  },
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "activationEvents": [
+    "onLanguage:dbml"
+  ],
+  "main": "./out/extension.js",
+  "extensionDependencies": [
+    "matt-meyers.vscode-dbml"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "dbml-airtable.validate",
+        "title": "DBML Airtable: Validate Document"
+      }
+    ],
+    "configuration": {
+      "title": "DBML Airtable Linter",
+      "properties": {
+        "dbmlAirtable.requireBidirectionalLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Warn when linked record refs don't have a corresponding backlink"
+        },
+        "dbmlAirtable.strictFieldTypes": {
+          "type": "boolean",
+          "default": true,
+          "description": "Warn about unrecognized Airtable field types"
+        }
+      }
+    },
+    "semanticTokenTypes": [
+      {
+        "id": "linkedField",
+        "superType": "property",
+        "description": "A field that links to another table (multipleRecordLinks)"
+      }
+    ],
+    "configurationDefaults": {
+      "editor.semanticTokenColorCustomizations": {
+        "rules": {
+          "linkedField": "#E5A54B"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.js --production",
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "npm run build && npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.74.0",
+    "@vscode/vsce": "^2.22.0",
+    "esbuild": "^0.27.1",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@dbml/core": "^3.1.0",
+    "vscode-languageclient": "^9.0.1",
+    "vscode-languageserver": "^9.0.1",
+    "vscode-languageserver-textdocument": "^1.0.12"
+  }
+}
